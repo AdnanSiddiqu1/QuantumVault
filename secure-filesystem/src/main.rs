@@ -47,7 +47,8 @@ fn main() {
         Ok(()) => {
             println!("Storage directory: {:?}", config.storage_path);
             println!("Configuration validation: PASSED");
-            println!("Filesystem foundation initialized.");
+            println!("FUSE dependency: fuser 0.19.0");
+            println!("FUSE foundation initialized.");
         }
         Err(error) => {
             eprintln!("Initialization failed: {error}");
