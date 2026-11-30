@@ -69,3 +69,24 @@ cargo run
 The FUSE filesystem foundation and basic file read/write interception are implemented.
 
 Files are currently stored as regular plaintext files in the backing storage directory. Post-quantum encryption integration is planned for a later development phase.
+
+## Additional Reliability Testing
+
+Additional manual tests completed:
+
+- Verified creation and reading of empty files.
+- Verified file metadata and reported file sizes.
+- Tested writes at specific file offsets.
+- Verified binary data preservation, including null bytes.
+- Tested missing-file error handling.
+- Tested simultaneous storage of multiple files.
+- Compared mounted file contents with backing-storage contents.
+- Verified unsupported nested-directory creation returns an error without crashing the filesystem.
+- Re-ran formatting, compilation, and Cargo test checks successfully.
+
+### Known Limitations
+
+- Nested directories are not supported.
+- Directory creation (`mkdir`) is not implemented.
+- Files are stored in plaintext until PQC encryption integration.
+- Automated Rust unit tests have not yet been added.
