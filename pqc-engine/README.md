@@ -61,3 +61,47 @@ Decrypt Later (HNDL) attacks.
 ```bash
 gcc -Wall -Wextra -Wpedantic pqc-engine/kem_demo.c \
 -o pqc-engine/kem_demo $(pkg-config --cflags --libs liboqs)
+
+cd ~/QuantumVault && cat >> pqc-engine/README.md <<'EOF'
+
+## 6. Reusable QuantumVault Cryptography API
+
+The reusable C API is provided through:
+
+- `quantumvault_crypto.h` — public API declarations and size constants.
+- `quantumvault_crypto.c` — cryptographic implementation.
+- `test_crypto_api.c` — API validation tests.
+
+### Available Functions
+
+| Function | Purpose |
+|---|---|
+| `qv_generate_keypair()` | Generates and saves an ML-KEM-768 keypair |
+| `qv_encrypt_file()` | Encrypts binary data using ML-KEM-768 and AES-256-GCM |
+| `qv_decrypt_file()` | Authenticates and decrypts encrypted data |
+| `qv_free_buffer()` | Securely cleans and frees allocated buffers |
+
+### Encryption Format
+
+The encrypted output uses the following envelope:
+
+| Component | Size |
+|---|---:|
+| Magic identifier (`QV01`) | 4 bytes |
+| ML-KEM-768 ciphertext | 1088 bytes |
+| AES-GCM nonce | 12 bytes |
+| Authentication tag | 16 bytes |
+| Encrypted payload | Variable |
+
+HKDF-SHA256 derives the AES-256-GCM key from the ML-KEM shared secret.
+
+### Build and Test
+
+Compile the reusable API test:
+
+```bash
+gcc -Wall -Wextra -Wpedantic -Werror \
+pqc-engine/test_crypto_api.c \
+pqc-engine/quantumvault_crypto.c \
+-o /tmp/qv_crypto_test \
+$(pkg-config --cflags --libs liboqs openssl)
