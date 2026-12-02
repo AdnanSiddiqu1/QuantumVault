@@ -140,3 +140,32 @@ mod tests {
         fs::remove_file(secret).unwrap();
     }
 }
+
+#[cfg(test)]
+mod security_tests {
+    use super::*;
+    use std::fs;
+
+    #[test]
+    fn rejects_decryption_with_wrong_key() {
+        let base =
+            std::env::temp_dir().join(format!("quantumvault_wrong_key_{}", std::process::id()));
+
+        let public_a = base.with_extension("a.pub");
+        let secret_a = base.with_extension("a.sec");
+        let public_b = base.with_extension("b.pub");
+        let secret_b = base.with_extension("b.sec");
+
+        generate_keypair(&public_a, &secret_a).unwrap();
+        generate_keypair(&public_b, &secret_b).unwrap();
+
+        let encrypted = encrypt(&public_a, b"Protected QuantumVault data").unwrap();
+
+        assert!(decrypt(&secret_b, &encrypted).is_err());
+
+        fs::remove_file(public_a).unwrap();
+        fs::remove_file(secret_a).unwrap();
+        fs::remove_file(public_b).unwrap();
+        fs::remove_file(secret_b).unwrap();
+    }
+}

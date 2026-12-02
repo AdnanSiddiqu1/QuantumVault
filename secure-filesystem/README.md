@@ -101,3 +101,9 @@ The Rust filesystem now links with the C-based QuantumVault cryptography engine.
 - Verified binary data round-trip and rejection of tampered ciphertext.
 
 Validation: `cargo test` — 1 passed, 0 failed.
+
+### Wrong-Key Rejection Test
+
+Added a security test that generates two independent ML-KEM keypairs, encrypts data with the first public key, and verifies that decryption using the second secret key fails.
+
+Validation: `cargo test` — 2 passed, 0 failed.
