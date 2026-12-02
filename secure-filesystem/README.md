@@ -90,3 +90,14 @@ Additional manual tests completed:
 - Directory creation (`mkdir`) is not implemented.
 - Files are stored in plaintext until PQC encryption integration.
 - Automated Rust unit tests have not yet been added.
+
+## Rust-C Cryptography Integration
+
+The Rust filesystem now links with the C-based QuantumVault cryptography engine.
+
+- Added a Cargo build script to compile and link the C cryptography API.
+- Added Rust FFI wrappers for keypair generation, encryption, and decryption.
+- Added an automated Rust-to-C integration test.
+- Verified binary data round-trip and rejection of tampered ciphertext.
+
+Validation: `cargo test` — 1 passed, 0 failed.

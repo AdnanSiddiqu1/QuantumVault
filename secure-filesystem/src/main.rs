@@ -1,3 +1,4 @@
+mod crypto;
 use fuser::{
     Config, Errno, FileAttr, FileHandle, FileType, Filesystem, INodeNo, MountOption, OpenFlags,
     Owner, ReplyAttr, ReplyCreate, ReplyData, ReplyDirectory, ReplyEntry, ReplyOpen, ReplyWrite,
